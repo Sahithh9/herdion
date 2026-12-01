@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Herdion — Brand Partner Insights Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="shell shell-wide">
+    <header class="topbar">
+      <a href="/" class="brand">
+        <div class="brand-mark">H</div>
+        <div>
+          <div class="brand-title">Herdion Partner Studio</div>
+          <div class="brand-sub">Real Preference vs. Perceived Majority Analytics</div>
+        </div>
+      </a>
+      <div class="stats-pills">
+        <a href="/" class="pill">← Play Today's Game</a>
+        <a href="/api/insights/export.csv" class="pill pill-accent" id="exportCsvLink">Export CSV ↓</a>
+      </div>
+    </header>
+
+    <section class="insights-kpis" id="kpiRow"></section>
+
+    <section class="insights-card">
+      <div class="meta-row">
+        <h2 style="margin:0; font-size:18px;">Curate a Brand Question for Today</h2>
+        <span class="badge badge-partner">Live Demo Tool</span>
+      </div>
+      <p style="margin:6px 0 0; color:var(--muted); font-size:13.5px;">
+        Add a partner question below—it replaces Round 5 of today's live game immediately so brands can preview real-time consumer preferences and perception gaps.
+      </p>
+      <form id="partnerForm" class="form-grid">
+        <div class="input-row">
+          <input class="input" id="brandName" placeholder="Brand name (e.g., Blue Bottle, Chase, Netflix)" required />
+          <input class="input" id="category" placeholder="Category (e.g., Coffee, Fintech, Streaming)" required />
+        </div>
+        <input class="input" id="prompt" placeholder="Question prompt (e.g., What stops you from trying a new coffee subscription?)" required />
+        <div class="input-row">
+          <input class="input" id="opt1" placeholder="Option 1" required />
+          <input class="input" id="opt2" placeholder="Option 2" required />
+          <input class="input" id="opt3" placeholder="Option 3 (optional)" />
+          <input class="input" id="opt4" placeholder="Option 4 (optional)" />
+        </div>
+        <button type="submit" class="btn btn-primary">Publish to Today's Game →</button>
+      </form>
+    </section>
+
+    <section id="questionsContainer"></section>
+  </main>
+
+  <div class="toast" id="toast">Updated!</div>
+  <script type="module" src="/insights.js"></script>
+</body>
+</html>

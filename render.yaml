@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: herdion
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # If you attach a Render Disk at /var/data on a paid plan, set DB_PATH=/var/data/herdion.sqlite

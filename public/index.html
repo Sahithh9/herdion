@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Herdion — Interactive Space Odyssey</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Fullscreen Interactive Space Viewport -->
+  <div class="space-viewport" id="spaceViewport">
+    <!-- High-resolution space backdrop with smooth camera parallax -->
+    <div class="space-bg-layer" id="spaceBgLayer"></div>
+    <!-- Twinkling stars, flight trails & thruster particles -->
+    <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+
+    <!-- Minimal floating top HUD (no heavy boxes) -->
+    <header class="hud-top">
+      <div class="hud-brand">
+        <span class="hud-logo">H</span>
+        <div>
+          <div class="hud-title">Herdion</div>
+          <div class="hud-theme" id="puzzleSubtitle">Loading theme...</div>
+        </div>
+      </div>
+
+      <div class="hud-pills">
+        <button type="button" class="hud-pill hud-btn" id="soundToggle" title="Toggle sound">🔊</button>
+        <div class="hud-pill" title="Daily streak">🔥 <span id="streakVal">0</span></div>
+        <div class="hud-pill hud-pill-glow"><span id="roundVal">1/5</span> · <span id="scoreVal">0</span> pts</div>
+      </div>
+    </header>
+
+    <!-- 4 Spatial Tribe Regions in the corners of space -->
+    <div class="space-sectors" id="spaceSectors"></div>
+
+    <!-- SVG Flight Path Trail connecting astronaut's moves -->
+    <svg class="flight-trail-svg" id="flightTrailSvg" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path id="flightTrailPath" d="" fill="none" stroke="url(#trailGrad)" stroke-width="0.45" stroke-dasharray="1.4 1.2" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="trailGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.25" />
+          <stop offset="100%" stop-color="#22c55e" stop-opacity="0.95" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <!-- Floating Crew Astronauts (peers in each sector) -->
+    <div class="crew-layer" id="crewLayer"></div>
+
+    <!-- Your Player Astronaut + Speech Bubble attached right above his helmet -->
+    <div class="player-actor" id="playerActor" style="left: 50%; top: 44%;">
+      <div class="speech-bubble" id="speechBubble">
+        <div class="bubble-tag" id="bubbleTag">Step 1 · Your Pick</div>
+        <div class="bubble-text" id="bubbleText">Calibrating space coordinates...</div>
+      </div>
+
+      <div class="astronaut-sprite" id="astronautSprite">
+        <svg viewBox="0 0 120 140" class="astro-svg" aria-label="Astronaut">
+          <defs>
+            <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="50%" stop-color="#1e1b4b" />
+              <stop offset="100%" stop-color="#6366f1" />
+            </linearGradient>
+            <linearGradient id="suitGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f8fafc" />
+              <stop offset="100%" stop-color="#cbd5e1" />
+            </linearGradient>
+            <linearGradient id="flameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="55%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Thruster flame (visible when moving/boosting) -->
+          <path class="thruster-flame" d="M48 106 L60 138 L72 106 Z" fill="url(#flameGrad)" />
+          <!-- Jetpack -->
+          <rect x="36" y="64" width="48" height="34" rx="10" fill="#64748b" />
+          <!-- Left & right arms -->
+          <path d="M36 70 Q20 78 24 92" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round" fill="none" />
+          <path d="M84 70 Q100 78 96 92" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round" fill="none" />
+          <!-- Legs -->
+          <path d="M48 96 L43 116" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round" />
+          <path d="M72 96 L77 116" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round" />
+          <!-- Boots -->
+          <ellipse cx="42" cy="118" rx="8" ry="5" fill="#475569" />
+          <ellipse cx="78" cy="118" rx="8" ry="5" fill="#475569" />
+          <!-- Torso -->
+          <rect x="40" y="62" width="40" height="38" rx="14" fill="url(#suitGrad)" />
+          <rect x="49" y="72" width="22" height="14" rx="4" fill="#334155" />
+          <circle cx="55" cy="79" r="2.5" fill="#22c55e" />
+          <circle cx="63" cy="79" r="2.5" fill="#38bdf8" />
+          <!-- Helmet -->
+          <circle cx="60" cy="40" r="26" fill="url(#suitGrad)" stroke="#94a3b8" stroke-width="1.5" />
+          <!-- Visor -->
+          <rect x="41" y="25" width="38" height="26" rx="13" fill="url(#visorGrad)" />
+          <!-- Visor shine -->
+          <path d="M47 32 Q55 27 65 30" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <!-- Antenna -->
+          <line x1="82" y1="26" x2="88" y2="14" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="88" cy="13" r="3" fill="#38bdf8" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating Space Choice Beacons & Compact Bottom Action Bar (NO heavy boxes) -->
+    <div class="choices-orbit" id="choicesOrbit"></div>
+
+    <!-- Summary / Tribe Dock Overlay (appears transparently in space after Round 5) -->
+    <div class="dock-overlay hidden" id="dockOverlay"></div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
